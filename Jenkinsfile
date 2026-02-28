@@ -17,14 +17,34 @@ pipeline {
             }
         }
 
+        stage('Deploy') {
+            steps {
+                sshPublisher(publishers: [
+                    sshPublisherDesc(
+                        configName: 'springboot-ec2',
+                        transfers: [
+                            sshTransfer(
+                                sourceFiles: 'target/demo-0.0.1-SNAPSHOT.jar',
+                                remoteDirectory: '',
+                                execCommand: '''
+                                    pkill -f demo-0.0.1-SNAPSHOT.jar || true
+                                    nohup java -jar /home/ubuntu/demo-0.0.1-SNAPSHOT.jar > /home/ubuntu/app.log 2>&1 &
+                                '''
+                            )
+                        ]
+                    )
+                ])
+            }
+        }
+
     }
 
     post {
         success {
-            echo '✅ Build Successful!'
+            echo 'Build and Deploy Successful!'
         }
         failure {
-            echo '❌ Build Failed.'
+            echo 'Build or Deploy Failed.'
         }
     }
 }
