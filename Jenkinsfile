@@ -15,13 +15,13 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                sh '''
-                    fuser -k 8080/tcp || true
-                    sleep 2
-                    nohup java -jar /var/lib/jenkins/workspace/springboot-build/target/demo-0.0.1-SNAPSHOT.jar > /tmp/app.log 2>&1 &
-                '''
-            }
-        }
+               sh '''
+            fuser -k 8080/tcp || true
+            sleep 2
+            BUILD_ID=dontKillMe nohup java -jar /var/lib/jenkins/workspace/springboot-build/target/demo-0.0.1-SNAPSHOT.jar > /tmp/app.log 2>&1 &
+        '''
+    }
+}
     }
     post {
         success {
