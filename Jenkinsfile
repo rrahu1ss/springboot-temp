@@ -25,24 +25,10 @@ pipeline {
     }
     post {
         success {
-            echo '✅ Build and Deploy Successful!'
+            echo 'Build and Deploy Successful!'
         }
         failure {
-            echo '❌ Build or Deploy Failed.'
+            echo 'Build or Deploy Failed.'
         }
     }
 }
-```
-
----
-
-## The Only Change is This Line:
-
-**Before** (was failing):
-```
-> /home/ubuntu/app.log
-```
-
-**After** (will work):
-```
-> /tmp/app.log
